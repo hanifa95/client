@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebase/firebase-config";
 import { useNavigate } from "react-router-dom";
-import Header from "./header";
+import Header from "../components/header";
 
 const Orders = () => {
   const [orders, setOrders] = useState([]);
@@ -33,6 +33,16 @@ const Orders = () => {
       }
 
       const data = await response.json();
+      console.log("Все заказы:", data);
+
+data.forEach((order) => {
+  console.log(
+    "Заказ:",
+    order.id,
+    "Способ доставки:",
+    order.deliveryMethod
+  );
+});
       setOrders(data.reverse());
     } catch (error) {
       console.error("Error fetching orders:", error);
@@ -98,21 +108,25 @@ const Orders = () => {
     return getSubtotal(order) + getServiceFee(order) + getDeliveryPrice(order);
   };
 
+  const courierOrders = orders.filter(
+    (order) => order.deliveryMethod === "courier"
+  );
+
   return (
     <div className="">
       <div className="container">
-        <Header/>
+        <Header />
         {/* Header */}
         <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3 mt-4">
           <div>
-            <h1 className="fw-bold text-primary mb-1">📦 My Orders</h1>
+            <h1 className="fw-bold text-primary mb-1">📦 List of courier orders</h1>
 
             <p className="text-muted mb-0">Управление и информация о заказах</p>
           </div>
 
           <div className="d-flex align-items-center gap-3">
             <span className="badge bg-primary fs-6 px-3 py-2">
-              {orders.length} заказов
+              {courierOrders.length} курьерских заказов
             </span>
 
             <button
@@ -122,8 +136,6 @@ const Orders = () => {
             >
               ↻ Обновить
             </button>
-
-           
 
             <button className="btn btn-danger fw-bold" onClick={logout}>
               Logout
@@ -153,7 +165,7 @@ const Orders = () => {
         )}
 
         {/* Empty */}
-        {!loading && !error && orders.length === 0 && (
+        {!loading && !error && courierOrders.length === 0 && (
           <div className="card border-0 shadow-sm rounded-4">
             <div className="card-body text-center py-5">
               <h2>🛒</h2>
@@ -170,9 +182,9 @@ const Orders = () => {
         )}
 
         {/* Orders */}
-        {!loading && !error && orders.length > 0 && (
+        {!loading && !error && courierOrders.length > 0 && (
           <div className="row g-4">
-            {orders.map((order) => {
+            {courierOrders.map((order) => {
               const subtotal = getSubtotal(order);
               const serviceFee = getServiceFee(order);
               const deliveryPrice = getDeliveryPrice(order);

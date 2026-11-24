@@ -10,7 +10,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
-import Header from "./header";
+import Header from "../components/header";
 
 const API_URL = "https://6953a084a319a928023c1129.mockapi.io/pickupPoints";
 

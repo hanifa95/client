@@ -14,8 +14,9 @@ import Favorites from "./pages/favorites";
 import Inventory from "./pages/inventory";
 import OrdersDetail from "./pages/orders-details";
 import PickupPointsList from "./pages/pickupPointsLists";
-import Header from "./pages/header";
+import Header from "./components/header";
 import ProductDetails from "./pages/productDetails";
+import PickupOrder from "./pages/pickupOrders";
 
 
 function App() {
@@ -45,6 +46,8 @@ function App() {
           <Route path="/pickupPointsList" element={<PickupPointsList />} />
           <Route path="/Header" element={<Header />} />
           <Route path="/productDetails/:id" element={<ProductDetails/>} />
+          <Route path="/pickupOrders" element={<PickupOrder/>} />
+    
         
         
         </Routes>

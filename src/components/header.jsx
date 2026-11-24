@@ -36,7 +36,13 @@ const Header = () => {
                   Orders
                 </a>
               </li>
-
+               
+              <li className="nav-item">
+                <a className="nav-link px-3" href="/pickupOrders">
+                  PickupOrders
+                </a>
+              </li>
+              
               <li className="nav-item">
                 <a className="nav-link px-3" href="/inventory">
                   Inventory

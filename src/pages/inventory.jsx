@@ -1,6 +1,6 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
-import Header from "./header";
+import Header from "../components/header";
 
 const Inventory = () => {
   const [products, setProducts] = useState([]);

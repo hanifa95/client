@@ -4,7 +4,7 @@ import axios from "axios";
 import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
-import Header from "./header";
+import Header from "../components/header";
 
 // Фикс иконки маркера Leaflet + Vite
 delete L.Icon.Default.prototype._getIconUrl;
