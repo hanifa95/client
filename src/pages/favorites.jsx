@@ -1,4 +1,7 @@
 import { useEffect, useState } from "react";
+import Header from "../components/header";
+import Footer from "../components/footer";
+
 
 function Favorites() {
   const [favorites, setFavorites] = useState([]);
@@ -16,22 +19,15 @@ function Favorites() {
   };
 
   return (
-    <div className="container py-5">
-      <div className="row">
-        <div className="col-2">
-          <a
-            href="/products"
-            className=" btn btn-danger fw-bold mt-4 form-control "
-            // style={{ background: "#174477" }}
-          >
-            <i className="bi bi-box-seam me-2"></i>Products
-          </a>
-        </div>
+    <div className="container-fluid">
+      <Header/>
+    
+     
 
-        <div className="col-6">
-        <h1 className="mb-4 text-danger text-center p-3">❤️ Favorite Products</h1>
+        <div className="col-12">
+        <h1 className="mb-4 text-danger text-center p-4">❤️ Favorite Products</h1>
         </div>
-      </div>
+   
      
 
       {favorites.length === 0 ? (
@@ -39,7 +35,7 @@ function Favorites() {
       ) : (
         <div className="row">
           {favorites.map((product) => (
-            <div className="col-md-4 mb-4" key={product.id}>
+            <div className="col-md-4 mb-4 ms-5" key={product.id}>
               <div className="card h-100 shadow">
                 <img
                   src={product.image}
@@ -69,6 +65,7 @@ function Favorites() {
           ))}
         </div>
       )}
+   <Footer/>
     </div>
   );
 }

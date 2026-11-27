@@ -5,7 +5,7 @@ import { MapContainer, TileLayer, Marker, useMapEvents } from "react-leaflet";
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import Header from "../components/header";
-
+import Footer from "../components/footer"
 // Фикс иконки маркера Leaflet + Vite
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
@@ -45,7 +45,7 @@ const OrdersDetail = () => {
     }, []);
   
 return (
-    <div className="container">
+    <div className="container-fluid">
         <Header/>
         {order ? (
             <div className="card border-0 shadow-lg rounded-4 overflow-hidden mt-3">
@@ -56,17 +56,17 @@ return (
                         <div>
                             <h4 className="mb-1 fw-bold">
                                 <i className="bi bi-receipt me-2"></i>
-                                Заказ #{order.id}
+                                Order #{order.id}
                             </h4>
                             <small className="opacity-75">
-                                Информация о заказе
+                            Order information
                             </small>
                         </div>
 
                         <span className={`badge rounded-pill px-3 py-2 fs-6 ${
-                            order.status === "Завершен"
+                            order.status === "Completed"
                                 ? "bg-success"
-                                : order.status === "Отменен"
+                                : order.status === "Canceled"
                                 ? "bg-danger"
                                 : "bg-warning text-dark"
                         }`}>
@@ -85,35 +85,35 @@ return (
                             <div className="border rounded-3 p-3 h-100">
                                 <h5 className="fw-bold mb-3 text-primary">
                                     <i className="bi bi-person-circle me-2"></i>
-                                    Данные клиента
+                                    Client data
                                 </h5>
 
                                 <div className="mb-3">
                                     <small className="text-muted d-block">
-                                        Имя клиента
+                                    Client name
                                     </small>
                                     <span className="fw-semibold">
-                                        {order.customerName || "Не указано"}
+                                        {order.customerName || "Not specified"}
                                     </span>
                                 </div>
 
                                 <div className="mb-3">
                                     <small className="text-muted d-block">
-                                        Телефон
+                                    Telephone
                                     </small>
                                     <span className="fw-semibold">
                                         <i className="bi bi-telephone me-2 text-primary"></i>
-                                        {order.customerPhone || "Не указан"}
+                                        {order.customerPhone || "Not specified"}
                                     </span>
                                 </div>
 
                                 <div>
                                     <small className="text-muted d-block">
-                                        Адрес доставки
+                                    Delivery address
                                     </small>
                                     <span className="fw-semibold">
                                         <i className="bi bi-geo-alt me-2 text-danger"></i>
-                                        {order.address || "Не указан"}
+                                        {order.address || "Not specified"}
                                     </span>
                                 </div>
                             </div>
@@ -124,24 +124,24 @@ return (
                             <div className="border rounded-3 p-3 h-100">
                                 <h5 className="fw-bold mb-3 text-primary">
                                     <i className="bi bi-info-circle me-2"></i>
-                                    Детали заказа
+                                    Order details
                                 </h5>
 
                                 <div className="mb-3">
                                     <small className="text-muted d-block">
-                                        Примечание
+                                    Note
                                     </small>
                                     <p className="mb-0 fw-medium">
-                                        {order.note || "Без примечаний"}
+                                        {order.note || "No notes"}
                                     </p>
                                 </div>
 
                                 <div className="bg-light rounded-3 p-3 mt-3">
                                     <small className="text-muted">
-                                        Общая сумма заказа
+                                    Total order amount
                                     </small>
                                     <h3 className="text-success fw-bold mb-0 mt-1">
-                                        {Number(order.totalAmount || 0).toLocaleString("ru-RU")} сом
+                                        {Number(order.totalAmount || 0).toLocaleString("ru-RU")} som
                                     </h3>
                                 </div>
                             </div>
@@ -154,12 +154,12 @@ return (
                         <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
                             <h5 className="fw-bold mb-0">
                                 <i className="bi bi-map text-primary me-2"></i>
-                                Местоположение доставки
+                                Delivery location
                             </h5>
 
                             <span className="badge bg-light text-dark border">
                                 <i className="bi bi-cursor me-1"></i>
-                                Нажмите на карту, чтобы изменить точку
+                                Click on the map to change the point
                             </span>
                         </div>
 
@@ -192,11 +192,11 @@ return (
                         <div className="d-flex flex-wrap gap-3 mt-3 text-muted small">
                             <span>
                                 <i className="bi bi-geo me-1"></i>
-                                Широта: {markerLat.toFixed(6)}
+                                Latitude: {markerLat.toFixed(6)}
                             </span>
                             <span>
                                 <i className="bi bi-geo me-1"></i>
-                                Долгота: {markerLng.toFixed(6)}
+                                Longitude: {markerLng.toFixed(6)}
                             </span>
                         </div>
                     </div>
@@ -206,12 +206,13 @@ return (
         ) : (
             <div className="card border-0 shadow-sm rounded-4 text-center p-5">
                 <i className="bi bi-exclamation-circle text-warning display-3 mb-3"></i>
-                <h4 className="fw-bold">Заказ не найден</h4>
+                <h4 className="fw-bold">Order not found</h4>
                 <p className="text-muted mb-0">
-                    Возможно, заказ был удалён или указан неверный ID.
+                The order may have been deleted or an incorrect ID was specified.
                 </p>
             </div>
         )}
+        <Footer/>
     </div>
 );
 

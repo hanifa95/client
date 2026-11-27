@@ -3,6 +3,7 @@ import { signOut } from "firebase/auth";
 import { auth } from "../firebase/firebase-config";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/header";
+import Footer from "../components/footer";
 
 const PickupOrders = () => {
   const [orders, setOrders] = useState([]);
@@ -29,24 +30,24 @@ const PickupOrders = () => {
       );
 
       if (!response.ok) {
-        throw new Error("Не удалось загрузить заказы");
+        throw new Error("Failed to load orders");
       }
 
       const data = await response.json();
-      console.log("Все заказы:", data);
+      console.log("All orders:", data);
 
 data.forEach((order) => {
   console.log(
-    "Заказ:",
+    "Order:",
     order.id,
-    "Способ доставки:",
+    "Delivery method:",
     order.deliveryMethod
   );
 });
       setOrders(data.reverse());
     } catch (error) {
       console.error("Error fetching orders:", error);
-      setError("Ошибка загрузки заказов");
+      setError("Error loading orders");
     } finally {
       setLoading(false);
     }
@@ -118,20 +119,20 @@ const pickupOrders = orders.filter(
 );
 
   return (
-    <div className="">
-      <div className="container">
+    <div className="container-fluid">
+    
         <Header />
         {/* Header */}
         <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 gap-3 mt-4">
           <div>
             <h1 className="fw-bold text-primary mb-1">📦 Orders - pick-up points</h1>
 
-            <p className="text-muted mb-0">Управление и информация о заказах</p>
+            <p className="text-muted mb-0 ps-2">Order management and information</p>
           </div>
 
           <div className="d-flex align-items-center gap-3">
             <span className="badge bg-primary fs-6 px-3 py-2">
-              {courierOrders.length} курьерских заказов
+              {courierOrders.length} courier orders
             </span>
 
             <button
@@ -139,12 +140,9 @@ const pickupOrders = orders.filter(
               onClick={fetchOrders}
               disabled={loading}
             >
-              ↻ Обновить
+              ↻ Update
             </button>
 
-            <button className="btn btn-danger fw-bold" onClick={logout}>
-              Logout
-            </button>
           </div>
         </div>
 
@@ -152,7 +150,7 @@ const pickupOrders = orders.filter(
         {loading && (
           <div className="text-center py-5">
             <div className="spinner-border text-primary"></div>
-            <p className="text-muted mt-3">Загрузка заказов...</p>
+            <p className="text-muted mt-3">Loading orders...</p>
           </div>
         )}
 
@@ -164,7 +162,7 @@ const pickupOrders = orders.filter(
               className="btn btn-sm btn-outline-danger ms-3"
               onClick={fetchOrders}
             >
-              Повторить
+              Repeat
             </button>
           </div>
         )}
@@ -174,13 +172,13 @@ const pickupOrders = orders.filter(
           <div className="card border-0 shadow-sm rounded-4">
             <div className="card-body text-center py-5">
               <h2>🛒</h2>
-              <h4 className="fw-bold">Заказов пока нет</h4>
+              <h4 className="fw-bold">No orders yet</h4>
               <p className="text-muted">
-                Здесь будут отображаться оформленные заказы.
+              Placed orders will be displayed here.
               </p>
 
               <a href="/" className="btn btn-primary">
-                Перейти к покупкам
+              Go to shopping
               </a>
             </div>
           </div>
@@ -212,7 +210,7 @@ const pickupOrders = orders.filter(
                     >
                       <div className="d-flex justify-content-between align-items-center">
                         <div>
-                          <small className="opacity-75">Номер заказа</small>
+                          <small className="opacity-75">Order number</small>
 
                           <h4 className="fw-bold mb-0">#{order.id}</h4>
                         </div>
@@ -227,30 +225,30 @@ const pickupOrders = orders.filter(
                     <div className="card-body p-4">
                       {/* Customer */}
                       <h6 className="text-primary fw-bold mb-3">
-                        👤 Информация о клиенте
+                        👤 Client information
                       </h6>
 
                       <div className="mb-2">
-                        <small className="text-muted">Имя клиента</small>
+                        <small className="text-muted">Client name</small>
 
                         <div className="fw-semibold">
-                          {order.customerName || "Не указано"}
+                          {order.customerName || "Not specified"}
                         </div>
                       </div>
 
                       <div className="mb-2">
-                        <small className="text-muted">Телефон</small>
+                        <small className="text-muted">Telephone</small>
 
                         <div className="fw-semibold">
-                          {order.customerPhone || "Не указан"}
+                          {order.customerPhone || "Not specified"}
                         </div>
                       </div>
 
                       <div className="mb-3">
-                        <small className="text-muted">Адрес доставки</small>
+                        <small className="text-muted">Delivery address</small>
 
                         <div className="fw-semibold">
-                          📍 {order.address || "Не указан"}
+                          📍 {order.address || "Not specified"}
                         </div>
                       </div>
 
@@ -258,7 +256,7 @@ const pickupOrders = orders.filter(
 
                       {/* Products */}
                       <h6 className="text-primary fw-bold mb-3">
-                        🛍️ Товары ({order.items?.length || 0})
+                        🛍️ Goods ({order.items?.length || 0})
                       </h6>
 
                       {order.items?.length > 0 ? (
@@ -272,11 +270,11 @@ const pickupOrders = orders.filter(
                                 {product.title ||
                                   product.name ||
                                   product.description ||
-                                  "Товар"}
+                                  " product"}
                               </div>
 
                               <small className="text-muted">
-                                {formatPrice(product.price)} сом ×{" "}
+                                {formatPrice(product.price)} som ×{" "}
                                 {product.count || 1}
                               </small>
                             </div>
@@ -286,13 +284,13 @@ const pickupOrders = orders.filter(
                                 Number(product.price) *
                                   Number(product.count || 1)
                               )}{" "}
-                              сом
+                              som
                             </strong>
                           </div>
                         ))
                       ) : (
                         <p className="text-muted">
-                          Информация о товарах отсутствует
+                        There is no information about the products
                         </p>
                       )}
 
@@ -300,35 +298,35 @@ const pickupOrders = orders.filter(
 
                       {/* Weight */}
                       <div className="d-flex justify-content-between mb-3">
-                        <span className="text-muted">⚖️ Вес заказа</span>
+                        <span className="text-muted">⚖️ Order weight</span>
 
                         <strong>{order.weight || 0} кг</strong>
                       </div>
 
                       {/* Price Details */}
                       <h6 className="text-primary fw-bold mb-3">
-                        💰 Расчёт стоимости
+                        💰Cost calculation
                       </h6>
 
                       <div className="d-flex justify-content-between mb-2">
-                        <span className="text-muted">Стоимость товаров</span>
+                        <span className="text-muted">Cost of goods</span>
 
-                        <strong>{formatPrice(subtotal)} сом</strong>
+                        <strong>{formatPrice(subtotal)} som</strong>
                       </div>
 
                       <div className="d-flex justify-content-between mb-2">
-                        <span className="text-muted">🚚 Доставка</span>
+                        <span className="text-muted">🚚 Delivery</span>
 
-                        <strong>{formatPrice(deliveryPrice)} сом</strong>
+                        <strong>{formatPrice(deliveryPrice)} som</strong>
                       </div>
 
                       <div className="d-flex justify-content-between mb-3">
                         <span className="text-muted">
-                          Комиссия сервиса (10%)
+                        Service commission (10%)
                         </span>
 
                         <strong className="text-danger">
-                          {formatPrice(serviceFee)} сом
+                          {formatPrice(serviceFee)} som
                         </strong>
                       </div>
 
@@ -340,17 +338,17 @@ const pickupOrders = orders.filter(
                         }}
                       >
                         <div className="d-flex justify-content-between align-items-center">
-                          <span className="fw-bold">ИТОГО</span>
+                          <span className="fw-bold">TOTAL</span>
 
                           <h4 className="text-success fw-bold mb-0">
-                            {formatPrice(totalAmount)} сом
+                            {formatPrice(totalAmount)} som
                           </h4>
                         </div>
                       </div>
 
                       {/* Status */}
                       <div className="d-flex justify-content-between align-items-center">
-                        <span className="text-muted">Статус заказа</span>
+                        <span className="text-muted">Order status</span>
 
                         <span className="badge bg-warning text-dark px-3 py-2">
                           {order.status || "pending"}
@@ -364,7 +362,7 @@ const pickupOrders = orders.filter(
                         className="btn btn-primary w-100 rounded-3 fw-bold"
                         onClick={() => navigate(`/orders/${order.id}`)}
                       >
-                        Посмотреть детали →
+                        View details →
                       </button>
                     </div>
                   </div>
@@ -373,7 +371,7 @@ const pickupOrders = orders.filter(
             })}
           </div>
         )}
-      </div>
+ <Footer/>
     </div>
   );
 };

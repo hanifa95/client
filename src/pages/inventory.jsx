@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useEffect, useState } from "react";
 import Header from "../components/header";
+import Footer from '../components/footer'
 
 const Inventory = () => {
   const [products, setProducts] = useState([]);
@@ -93,18 +94,18 @@ const Inventory = () => {
   );
 
   return (
-    <div className="">
-      <div className="container">
+    <div className="container-fluid">
+  
         <Header />
         {/* Заголовок */}
         <div className="d-flex flex-wrap justify-content-between align-items-center mb-4 mt-3">
           <div>
-            <span className="text-primary fw-semibold small">
-              УПРАВЛЕНИЕ СКЛАДОМ
+            <span className="text-primary fw-semibold small ps-3">
+            WAREHOUSE MANAGEMENT
             </span>
-            <h2 className="fw-bold mt-2 mb-1">Склад товаров</h2>
-            <p className="text-secondary mb-0">
-              Управляйте запасами и контролируйте наличие товаров
+            <h2 className="fw-bold mt-2 mb-1 ps-3">Warehouse of goods</h2>
+            <p className="text-secondary mb-0 ps-4">
+            Manage inventory and control product availability
             </p>
           </div>
 
@@ -114,7 +115,7 @@ const Inventory = () => {
               onClick={getProducts}
             >
               <i className="bi bi-arrow-clockwise me-2"></i>
-              Обновить данные
+              Update data
             </button>
           </div>
         </div>
@@ -126,7 +127,7 @@ const Inventory = () => {
               <div className="card-body p-4">
                 <div className="d-flex justify-content-between">
                   <div>
-                    <p className="text-secondary mb-2">Всего товаров</p>
+                    <p className="text-secondary mb-2">Total products</p>
                     <h3 className="fw-bold mb-0">{totalProducts}</h3>
                   </div>
                   <div className="stat-icon bg-primary-subtle text-primary">
@@ -142,7 +143,7 @@ const Inventory = () => {
               <div className="card-body p-4">
                 <div className="d-flex justify-content-between">
                   <div>
-                    <p className="text-secondary mb-2">В наличии</p>
+                    <p className="text-secondary mb-2">In stock</p>
                     <h3 className="fw-bold text-success mb-0">
                       {availableProducts}
                     </h3>
@@ -160,7 +161,7 @@ const Inventory = () => {
               <div className="card-body p-4">
                 <div className="d-flex justify-content-between">
                   <div>
-                    <p className="text-secondary mb-2">Нет в наличии</p>
+                    <p className="text-secondary mb-2">Not available</p>
                     <h3 className="fw-bold text-danger mb-0">
                       {unavailableProducts}
                     </h3>
@@ -178,7 +179,7 @@ const Inventory = () => {
               <div className="card-body p-4">
                 <div className="d-flex justify-content-between">
                   <div>
-                    <p className="text-secondary mb-2">Общее количество</p>
+                    <p className="text-secondary mb-2">Total quantity</p>
                     <h3 className="fw-bold mb-0">{totalQuantity}</h3>
                   </div>
                   <div className="stat-icon bg-warning-subtle text-warning">
@@ -195,9 +196,9 @@ const Inventory = () => {
           <div className="card-body p-3 p-md-4">
             <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
               <div>
-                <h5 className="fw-bold mb-1">Список товаров</h5>
+                <h5 className="fw-bold mb-1">List of products</h5>
                 <small className="text-secondary">
-                  Контроль количества и статуса товаров
+                Control of quantity and status of goods
                 </small>
               </div>
 
@@ -206,7 +207,7 @@ const Inventory = () => {
                 <input
                   type="text"
                   className="form-control border-0 shadow-none"
-                  placeholder="Поиск товара..."
+                  placeholder="Product search..."
                   value={search}
                   onChange={(e) => setSearch(e.target.value)}
                 />
@@ -221,7 +222,7 @@ const Inventory = () => {
                 }`}
                 onClick={() => setFilter("all")}
               >
-                Все товары
+              All products
               </button>
 
               <button
@@ -230,7 +231,7 @@ const Inventory = () => {
                 }`}
                 onClick={() => setFilter("inStock")}
               >
-                <i className="bi bi-check-circle me-1"></i>В наличии
+                <i className="bi bi-check-circle me-1"></i>In stock
               </button>
 
               <button
@@ -240,7 +241,7 @@ const Inventory = () => {
                 onClick={() => setFilter("outOfStock")}
               >
                 <i className="bi bi-x-circle me-1"></i>
-                Нет в наличии
+                Not available
               </button>
             </div>
 
@@ -249,10 +250,10 @@ const Inventory = () => {
               <table className="table inventory-table align-middle mb-0">
                 <thead>
                   <tr>
-                    <th>ТОВАР</th>
-                    <th>КОЛИЧЕСТВО</th>
-                    <th>СТАТУС</th>
-                    <th className="text-center">УПРАВЛЕНИЕ</th>
+                    <th>PRODUCT</th>
+                    <th>QUANTITY</th>
+                    <th>STATUS</th>
+                    <th className="text-center">CONTROL</th>
                   </tr>
                 </thead>
 
@@ -262,7 +263,7 @@ const Inventory = () => {
                       <td colSpan="4" className="text-center py-5">
                         <div className="spinner-border text-primary"></div>
                         <p className="text-secondary mt-2 mb-0">
-                          Загрузка товаров...
+                        Loading products...
                         </p>
                       </td>
                     </tr>
@@ -287,19 +288,19 @@ const Inventory = () => {
 
                         <td>
                           <span className="quantity-badge">
-                            {product.quantity || 0} шт.
+                            {product.quantity || 0} pc.
                           </span>
                         </td>
 
                         <td>
                           {product.inStock ? (
                             <span className="status-badge status-success">
-                              <span className="status-dot"></span>В наличии
+                              <span className="status-dot"></span>In stock
                             </span>
                           ) : (
                             <span className="status-badge status-danger">
                               <span className="status-dot"></span>
-                              Нет в наличии
+                              Not available
                             </span>
                           )}
                         </td>
@@ -328,7 +329,7 @@ const Inventory = () => {
                               onClick={() => toggleStock(product)}
                             >
                               <i className="bi bi-arrow-repeat me-1"></i>
-                              Изменить статус
+                              Change status
                             </button>
                           </div>
                         </td>
@@ -338,9 +339,9 @@ const Inventory = () => {
                     <tr>
                       <td colSpan="4" className="text-center py-5">
                         <i className="bi bi-inbox empty-icon"></i>
-                        <h6 className="fw-semibold mt-3">Товары не найдены</h6>
+                        <h6 className="fw-semibold mt-3">No products found</h6>
                         <p className="text-secondary mb-0">
-                          Попробуйте изменить поиск или фильтр
+                        Try changing your search or filter.
                         </p>
                       </td>
                     </tr>
@@ -352,19 +353,19 @@ const Inventory = () => {
             {/* Нижняя часть */}
             <div className="d-flex flex-wrap justify-content-between align-items-center mt-4 gap-2">
               <span className="text-secondary small">
-                Показано товаров:{" "}
+              Products shown:{" "}
                 <strong className="text-dark">{filteredProducts.length}</strong>{" "}
-                из {totalProducts}
+                from {totalProducts}
               </span>
 
               <span className="text-secondary small">
                 <i className="bi bi-database-check me-1 text-success"></i>
-                Данные синхронизируются с сервером
+                Data is synchronized with the server
               </span>
             </div>
           </div>
         </div>
-      </div>
+   <Footer/>
     </div>
   );
 };

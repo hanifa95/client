@@ -92,16 +92,6 @@ function Products() {
     localStorage.setItem("cart", JSON.stringify(updatedCart));
   };
 
-  // const handleFavorite = (product) => {
-  //   const exists = favorites.some((item) => item.id === product.id);
-
-  //   if (exists) {
-  //     setFavorites(favorites.filter((item) => item.id !== product.id));
-  //   } else {
-  //     setFavorites([...favorites, product]);
-  //   }
-  // };
-
   const addToCart = async (product) => {
     console.log("Adding to cart:", product);
     const cartItem = {
@@ -129,6 +119,35 @@ function Products() {
       console.error("Error adding product to cart:", error);
     }
   };
+
+
+  const handleReturn = async (product) => {
+    const reason = prompt(`Why do you want to return ${product.title}?`);
+  
+    if (!reason || !reason.trim()) return;
+  
+    try {
+      const response = await axios.put(
+        `https://6a2fc982a7f8866418d5125a.mockapi.io/products/${product.id}`,
+        {
+          return: true,
+          status: "pending",
+          returnReason: reason.trim(),
+          customerName: user?.name || "Guest",
+          customerPhone: user?.phone || "",
+          returnDate: new Date().toISOString(),
+        }
+      );
+  
+      if (response.status === 200) {
+        alert("Return request submitted successfully!");
+      }
+    } catch (error) {
+      console.error("Return error:", error);
+      alert("Failed to submit return request!");
+    }
+  };
+  
 
   const filteredProducts = products.filter((product) => {
     const matchesSearch = product.description
@@ -217,7 +236,7 @@ function Products() {
       {/* Product List */}
       <div className="d-flex justify-content-between align-items-center mb-3">
         <h3 className="fw-bold mb-0" style={{ color: "#0B1F3A" }}>
-          <i className="bi bi-grid-fill me-2"></i>
+          <i className="bi bi-grid-fill me-2 ps-2"></i>
           Our Products
         </h3>
         <span
@@ -288,7 +307,7 @@ function Products() {
 
                 <div className="mt-auto">
                   <h6 className="fw-bold mb-0 text-secondary">
-                    Price: {Number(product.price).toLocaleString("ru-RU")} сом
+                    Price: {Number(product.price).toLocaleString("ru-RU")} som
                   </h6>
 
                   <p className="text-secondary small mb-3 mt-3">
@@ -335,13 +354,23 @@ function Products() {
                       ? "Remove from Favorites"
                       : "Add to Favorites"}
                   </button>
+
+                  <button
+                    className="btn btn-outline-warning w-100 rounded-pill mt-3"
+                    onClick={() => handleReturn(product)}
+                  >
+                    <i className="bi bi-arrow-return-left me-2"></i>
+                    Return Product
+                  </button>
                 </div>
+
+                {/*  */}
               </div>
             </div>
           </div>
         ))}
       </div>
-      <Footer/>
+      <Footer />
     </div>
   );
 }

@@ -25,7 +25,7 @@ const firebaseConfig = {
   storageBucket: "client-8b6fc.firebasestorage.app",
   messagingSenderId: "847141847060",
   appId: "1:847141847060:web:0cc2fc6acbdab14786a701",
-  measurementId: "G-NF07N8Q2TF"
+  measurementId: "G-NF07N8Q2TF",
 };
 
 // Инициализация Firebase

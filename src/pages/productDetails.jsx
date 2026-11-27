@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
+import Header from "../components/header";
+import Footer from "../components/footer";
 
 const ProductDetails = () => {
   const { id } = useParams();
@@ -33,8 +35,9 @@ const ProductDetails = () => {
   }
 
   return (
-    <div className="container py-5">
-      <h2 className="text-center fw-bold mb-5">Product Details</h2>
+    <div className="container-fluid">
+      <Header/>
+      <h2 className="text-center fw-bold mb-5 pt-4">Product Details</h2>
 
       <div className="card border-0 shadow-lg rounded-4 overflow-hidden">
         <div className="row g-0">
@@ -78,16 +81,12 @@ const ProductDetails = () => {
                 </div>
               </div>
 
-              <a href="/products">
-                <button className="btn btn-primary btn-lg w-100 rounded-3">
-                  <i className="bi bi-cart-plus me-2"></i>
-                  Products
-                </button>
-              </a>
+          
             </div>
           </div>
         </div>
       </div>
+      <Footer/>
     </div>
   );
 };

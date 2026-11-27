@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import axios from "axios";
 import "leaflet/dist/leaflet.css";
@@ -352,7 +351,7 @@ function Checkout() {
   return (
     <div className="container-fluid">
       <Header />
-      <h1 className="text-center fw-bold mb-5 mt-3">🛒 Оформление заказа</h1>
+      <h1 className="text-center fw-bold mb-5 mt-3">🛒 Placing an order</h1>
 
       <div className="row g-4">
         {/* Левая колонка */}
@@ -360,14 +359,14 @@ function Checkout() {
           {/* Корзина */}
           <div className="card shadow border-0 rounded-4 mb-4">
             <div className="card-body">
-              <h4 className="fw-bold mb-4">🛒 Моя корзина ({cart.length})</h4>
+              <h4 className="fw-bold mb-4">🛒My cart ({cart.length})</h4>
 
               {cart.length === 0 ? (
                 <div className="text-center py-4 text-muted">
-                  <h5>Корзина пуста</h5>
-
+                  <h5> The cart is empty</h5>
+                 
                   <a href="/products" className="btn btn-success mt-3">
-                    Вернуться к товарам
+                    Return to products
                   </a>
                 </div>
               ) : (
@@ -390,33 +389,33 @@ function Checkout() {
                             </h5>
 
                             <p className="text-muted mb-1">
-                              Цена: {formatPrice(price)} сом
+                              Price: {formatPrice(price)} som
                             </p>
 
-                            <p className="mb-1">Количество: {count}</p>
+                            <p className="mb-1">Quantity: {count}</p>
 
                             <p className="text-secondary mb-0">
-                              Вес: {product.weight} {product.measurement}
+                              Weight: {product.weight} {product.measurement}
                             </p>
                           </div>
 
                           <div className="text-end">
                             <h5 className="text-success fw-bold">
-                              {formatPrice(price * count)} сом
+                              {formatPrice(price * count)} som
                             </h5>
 
                             <button
                               className="btn btn-outline-danger btn-sm mt-2"
                               onClick={() => removeProduct(product.id)}
                             >
-                              Удалить
+                              Delete
                             </button>
                           </div>
                         </div>
                       </div>
 
                       {/* Способ получения */}
-                      <div className="mb-4">
+                      {/* <div className="mb-4">
                         <label className="form-label fw-bold">
                           Способ получения
                         </label>
@@ -446,7 +445,7 @@ function Checkout() {
                             📦 Пункт выдачи
                           </button>
                         </div>
-                      </div>
+                      </div> */}
                     </div>
                   );
                 })
@@ -459,14 +458,14 @@ function Checkout() {
             <div className="card-body">
               <h4 className="fw-bold mb-2">
                 {deliveryMethod === "courier"
-                  ? "🚴 Выберите место доставки"
-                  : "📦 Пункты выдачи на карте"}
+                  ? "🚴 Select delivery location"
+                  : "📦 Pick-up points on the map"}
               </h4>
 
               <p className="text-muted">
                 {deliveryMethod === "courier"
-                  ? "Нажмите на карту, чтобы выбрать место доставки курьером."
-                  : "Нажмите на маркер пункта выдачи или выберите его в списке справа."}
+                  ? "Click on the map to select the courier delivery location."
+                  : "Click on the pickup point marker or select it from the list on the right."}
               </p>
 
               <MapContainer
@@ -520,18 +519,18 @@ function Checkout() {
               {/* Информация о курьере */}
               {deliveryMethod === "courier" && (
                 <div className="alert alert-info mt-3 mb-0">
-                  <strong>Выбранное место доставки</strong>
+                  <strong>Selected delivery location</strong>
 
-                  <p className="mb-0">Широта: {markerLat.toFixed(6)}</p>
+                  <p className="mb-0">Latitude: {markerLat.toFixed(6)}</p>
 
-                  <p className="mb-0">Долгота: {markerLng.toFixed(6)}</p>
+                  <p className="mb-0">Longitude: {markerLng.toFixed(6)}</p>
                 </div>
               )}
 
               {/* Информация о пункте выдачи */}
               {deliveryMethod === "pickup" && selectedPickup && (
                 <div className="mt-3">
-                  <h5 className="fw-bold mb-3">📍 Выберите пункт выдачи</h5>
+                  <h5 className="fw-bold mb-3">📍 Select pick up point</h5>
 
                   {pickupPoints.map((point) => (
                     <div
@@ -557,25 +556,25 @@ function Checkout() {
                           </strong>
 
                           {String(selectedPickupId) === String(point.id) && (
-                            <span className="text-success">✓ Выбран</span>
+                            <span className="text-success">✓ Selected</span>
                           )}
                         </div>
 
                         <p className="text-muted mb-1">
-                          Адрес: {point.address}
+                          Address: {point.address}
                         </p>
 
                         <p className="text-muted mb-1">
-                          🕒 График: {point.schedule}
+                          🕒 Schedule: {point.schedule}
                         </p>
 
-                        <p className="text-muted mb-1">☎ Тел: {point.phone}</p>
+                        <p className="text-muted mb-1">☎ Tel: {point.phone}</p>
 
                         <p className="mb-0">
-                          Статус:{" "}
+                          Status:{" "}
                           <span
                             className={
-                              point.status === "Открыт"
+                              point.status === "Open"
                                 ? "text-success"
                                 : "text-danger"
                             }
@@ -601,39 +600,8 @@ function Checkout() {
 
             <div className="card-body">
               {/* Способ получения */}
-              {/* <div className="mb-4">
-                <label className="form-label fw-bold">Способ получения</label>
-
-                <div className="btn-group w-100">
-                  <button
-                    type="button"
-                    className={`btn ${
-                      deliveryMethod === "courier"
-                        ? "btn-primary"
-                        : "btn-outline-primary"
-                    }`}
-                    onClick={() => setDeliveryMethod("courier")}
-                  >
-                    🚴 Курьером
-                  </button>
-
-                  <button
-                    type="button"
-                    className={`btn ${
-                      deliveryMethod === "pickup"
-                        ? "btn-primary"
-                        : "btn-outline-primary"
-                    }`}
-                    onClick={() => setDeliveryMethod("pickup")}
-                  >
-                    📦 Пункт выдачи
-                  </button>
-                </div>
-              </div> */}
-
-              {/* Способ получения */}
               <div className="mb-4">
-                <label className="form-label fw-bold">Способ получения</label>
+                <label className="form-label fw-bold">Method of obtaining</label>
 
                 <div className="btn-group w-100">
                   <button
@@ -645,7 +613,7 @@ function Checkout() {
                     }`}
                     onClick={() => setDeliveryMethod("courier")}
                   >
-                    🚴 Курьером
+                    🚴 By courier
                   </button>
 
                   <button
@@ -657,52 +625,52 @@ function Checkout() {
                     }`}
                     onClick={() => setDeliveryMethod("pickup")}
                   >
-                    📦 Пункт выдачи
+                    📦 Pick-up point
                   </button>
                 </div>
               </div>
 
               {/* Расчёты */}
               <div className="d-flex justify-content-between mb-3">
-                <span>Товары:</span>
-                <strong>{formatPrice(subtotal)} сом</strong>
+                <span>Goods:</span>
+                <strong>{formatPrice(subtotal)} som</strong>
               </div>
 
               <div className="d-flex justify-content-between mb-3">
-                <span>Общий вес:</span>
+                <span>Total weight:</span>
                 <strong>{roundedWeight} кг</strong>
               </div>
 
               <div className="d-flex justify-content-between mb-3">
-                <span>Доставка:</span>
+                <span>Delivery:</span>
 
                 <strong className={deliveryPrice === 0 ? "text-success" : ""}>
                   {deliveryMethod === "pickup"
-                    ? "Бесплатно"
-                    : `${formatPrice(deliveryPrice)} сом`}
+                    ? "For free"
+                    : `${formatPrice(deliveryPrice)} som`}
                 </strong>
               </div>
 
               <div className="d-flex justify-content-between mb-3">
-                <span>Комиссия (10%):</span>
+                <span>Commission (10%):</span>
                 <strong className="text-danger">
-                  {formatPrice(serviceFee)} сом
+                  {formatPrice(serviceFee)} som
                 </strong>
               </div>
 
               <hr />
 
               <div className="d-flex justify-content-between align-items-center mb-4">
-                <h5 className="fw-bold">Итого:</h5>
+                <h5 className="fw-bold">Total:</h5>
 
                 <h4 className="text-success fw-bold">
-                  {formatPrice(totalAmount)} сом
+                  {formatPrice(totalAmount)} som
                 </h4>
               </div>
 
               {/* Имя */}
               <div className="mb-3">
-                <label className="form-label fw-semibold">Имя клиента</label>
+                <label className="form-label fw-semibold">Client name</label>
 
                 <input
                   type="text"
@@ -715,7 +683,7 @@ function Checkout() {
 
               {/* Телефон */}
               <div className="mb-3">
-                <label className="form-label fw-semibold">Телефон</label>
+                <label className="form-label fw-semibold">Telephone</label>
 
                 <input
                   type="tel"
@@ -731,13 +699,13 @@ function Checkout() {
               {deliveryMethod === "courier" ? (
                 <div className="mb-3">
                   <label className="form-label fw-semibold">
-                    Адрес доставки
+                  Delivery address
                   </label>
 
                   <textarea
                     rows="3"
                     className="form-control rounded-3"
-                    placeholder="Введите адрес доставки"
+                    placeholder="Enter delivery address"
                     value={address}
                     onChange={(e) => setAddress(e.target.value)}
                   />
@@ -745,7 +713,7 @@ function Checkout() {
               ) : (
                 <div className="mb-3">
                   <label className="form-label fw-semibold">
-                    Пункт выдачи заказа
+                  Order pick-up point
                   </label>
 
                   <select
@@ -753,10 +721,10 @@ function Checkout() {
                     value={selectedPickupId}
                     onChange={(e) => setSelectedPickupId(e.target.value)}
                   >
-                    <option value="">Выберите пункт выдачи</option>
+                    <option value="">Select pick up point</option>
 
                     {pickupPoints
-                      .filter((point) => point.status === "Открыт")
+                      .filter((point) => point.status === "Open")
                       .map((point) => (
                         <option key={point.id} value={String(point.id)}>
                           {point.name} — {point.address}
@@ -772,7 +740,7 @@ function Checkout() {
                         </strong>
 
                         <p className="text-muted mb-1">
-                          Адрес: {selectedPickup.address}
+                          Address: {selectedPickup.address}
                         </p>
 
                         <p className="text-muted mb-1">
@@ -791,19 +759,18 @@ function Checkout() {
               {/* Автоматический вес */}
               <div className="mb-3">
                 <label className="form-label fw-semibold">
-                  Общий вес заказа
+                Total order weight
                 </label>
 
                 <input
                   type="text"
                   className="form-control rounded-3"
-                  value={`${roundedWeight} кг`}
+                  value={`${roundedWeight} kg`}
                   readOnly
                 />
 
                 <small className="text-muted">
-                  Вес рассчитывается автоматически из корзины. Доставка: 50 сом
-                  за 1 кг.
+                Weight is calculated automatically from the cart. Delivery: 50 soms per 1 kg.
                 </small>
               </div>
 
@@ -811,7 +778,7 @@ function Checkout() {
               {message && (
                 <div
                   className={`alert ${
-                    message.includes("успешно")
+                    message.includes("successfully")
                       ? "alert-success"
                       : "alert-danger"
                   }`}
@@ -827,7 +794,7 @@ function Checkout() {
                   onClick={addToCart}
                   disabled={loading || cart.length === 0}
                 >
-                  {loading ? "Оформление..." : "Place Order"}
+                  {loading ? "Decoration..." : "Place Order"}
                 </button>
 
                 <a href="/orders" className="btn btn-outline-primary btn-lg">
@@ -838,7 +805,7 @@ function Checkout() {
           </div>
         </div>
       </div>
-    <Footer/>
+      <Footer />
     </div>
   );
 }

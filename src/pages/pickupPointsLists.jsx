@@ -1,16 +1,14 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import axios from "axios";
 import L from "leaflet";
-
 import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
-
 import "leaflet/dist/leaflet.css";
 import "bootstrap/dist/css/bootstrap.min.css";
-
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
 import Header from "../components/header";
+import Footer from '../components/footer';
 
 const API_URL = "https://6953a084a319a928023c1129.mockapi.io/pickupPoints";
 
@@ -62,7 +60,7 @@ export default function PickupPointsList() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
-  const [statusFilter, setStatusFilter] = useState("Все");
+  const [statusFilter, setStatusFilter] = useState("All");
   const [selectedPoint, setSelectedPoint] = useState(null);
   const mapSectionRef = useRef(null);
 
@@ -83,9 +81,9 @@ export default function PickupPointsList() {
 
       setPoints(data);
     } catch (err) {
-      console.error("Ошибка загрузки пунктов:", err);
+      console.error("Error loading items:", err);
       setError(
-        "Не удалось загрузить пункты выдачи. Проверь URL MockAPI и подключение к интернету."
+        "Failed to load pickup locations. Check the MockAPI URL and your internet connection.."
       );
     } finally {
       setLoading(false);
@@ -108,24 +106,24 @@ export default function PickupPointsList() {
             .includes(query)
       );
 
-      const status = point.status || "Открыт";
+      const status = point.status || "Open";
 
-      const matchesStatus = statusFilter === "Все" || status === statusFilter;
+      const matchesStatus = statusFilter === "All" || status === statusFilter;
 
       return matchesSearch && matchesStatus;
     });
   }, [points, search, statusFilter]);
 
   const openCount = points.filter(
-    (point) => (point.status || "Открыт") === "Открыт"
+    (point) => (point.status || "Open") === "Open"
   ).length;
 
   const closedCount = points.filter(
-    (point) => point.status === "Закрыт"
+    (point) => point.status === "Closed"
   ).length;
 
   const temporaryCount = points.filter(
-    (point) => point.status === "Временно закрыт"
+    (point) => point.status === "Temporarily closed"
   ).length;
 
   const selectedPosition = selectedPoint ? getCoordinates(selectedPoint) : null;
@@ -133,8 +131,8 @@ export default function PickupPointsList() {
   const mapCenter = selectedPosition || BISHKEK;
 
   function getStatusClass(status) {
-    if (status === "Открыт") return "success";
-    if (status === "Закрыт") return "danger";
+    if (status === "Open") return "success";
+    if (status === "Closed") return "danger";
     return "warning";
   }
 
@@ -181,13 +179,13 @@ export default function PickupPointsList() {
       );
 
       if (response.data.length === 0) {
-        setMapSearchError("Адрес не найден. Попробуйте уточнить запрос.");
+        setMapSearchError("Address not found. Please refine your search..");
       } else {
         setMapResults(response.data);
       }
     } catch (err) {
-      console.error("Ошибка поиска адреса:", err);
-      setMapSearchError("Не удалось выполнить поиск. Попробуйте ещё раз.");
+      console.error("Address search error:", err);
+      setMapSearchError("Unable to complete your search. Please try again.");
     } finally {
       setMapSearchLoading(false);
     }
@@ -203,16 +201,12 @@ export default function PickupPointsList() {
   }
 
   return (
-    <div
-      className="container "
-    
-    
-    >
-      <Header/>
+    <div className="container-fluid ">
+      <Header />
       {/* Заголовок */}
       <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4 mt-4">
         <div>
-          <h2 className="fw-bold mb-1">📦 Все пункты выдачи</h2>
+          <h2 className="fw-bold mb-1">📦 All pick-up points</h2>
         </div>
 
         <button
@@ -220,11 +214,8 @@ export default function PickupPointsList() {
           onClick={loadPoints}
           disabled={loading}
         >
-          {loading ? "Загрузка..." : "↻ Обновить список"}
+          {loading ? "Loading..." : "↻ Update list"}
         </button>
-
-      
-        
       </div>
 
       {/* Ошибка */}
@@ -235,7 +226,7 @@ export default function PickupPointsList() {
             className="btn btn-sm btn-outline-danger ms-3"
             onClick={loadPoints}
           >
-            Повторить
+            Repeat
           </button>
         </div>
       )}
@@ -245,7 +236,7 @@ export default function PickupPointsList() {
         <div className="col-6 col-xl-3">
           <div className="card border-0 shadow-sm h-100">
             <div className="card-body">
-              <div className="text-muted small">Всего пунктов</div>
+              <div className="text-muted small">Total points</div>
               <h3 className="fw-bold mb-0">{points.length}</h3>
             </div>
           </div>
@@ -254,7 +245,7 @@ export default function PickupPointsList() {
         <div className="col-6 col-xl-3">
           <div className="card border-0 shadow-sm h-100">
             <div className="card-body">
-              <div className="text-muted small">🟢 Открыты</div>
+              <div className="text-muted small">🟢 Open</div>
               <h3 className="fw-bold text-success mb-0">{openCount}</h3>
             </div>
           </div>
@@ -263,7 +254,7 @@ export default function PickupPointsList() {
         <div className="col-6 col-xl-3">
           <div className="card border-0 shadow-sm h-100">
             <div className="card-body">
-              <div className="text-muted small">🔴 Закрыты</div>
+              <div className="text-muted small">🔴 Closed</div>
               <h3 className="fw-bold text-danger mb-0">{closedCount}</h3>
             </div>
           </div>
@@ -272,18 +263,12 @@ export default function PickupPointsList() {
         <div className="col-6 col-xl-3">
           <div className="card border-0 shadow-sm h-100">
             <div className="card-body">
-              <div className="text-muted small">🟡 Временно закрыты</div>
+              <div className="text-muted small">🟡 Temporarily closed</div>
               <h3 className="fw-bold text-warning mb-0">{temporaryCount}</h3>
             </div>
           </div>
         </div>
       </div>
-
- 
-
-   
-
-      {/* Поиск адреса на карте */}
 
       {/* Поиск адреса на карте и главная карта */}
       <div ref={mapSectionRef}>
@@ -291,14 +276,14 @@ export default function PickupPointsList() {
           <div className="card-body p-3 p-md-4">
             <form onSubmit={handleMapSearch}>
               <label className="form-label fw-semibold">
-                🔎 Поиск адреса на карте
+                🔎 Finding an address on the map
               </label>
 
               <div className="input-group">
                 <input
                   type="search"
                   className="form-control"
-                  placeholder="Введите улицу, дом или адрес в Бишкеке..."
+                  placeholder="Enter a street, building number, or address in Bishkek.."
                   value={mapSearch}
                   onChange={(e) => {
                     setMapSearch(e.target.value);
@@ -312,7 +297,7 @@ export default function PickupPointsList() {
                   type="submit"
                   disabled={mapSearchLoading || !mapSearch.trim()}
                 >
-                  {mapSearchLoading ? "Поиск..." : "Найти"}
+                  {mapSearchLoading ? "Search..." : "Find"}
                 </button>
               </div>
             </form>
@@ -348,15 +333,15 @@ export default function PickupPointsList() {
         <div className="card-body p-3 p-md-4">
           <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
             <div>
-              <h5 className="fw-bold mb-1">🗺 Карта пунктов выдачи</h5>
+              <h5 className="fw-bold mb-1">🗺 Map of delivery points</h5>
               <p className="text-muted small mb-0">
-                Маркеры соответствуют отфильтрованным пунктам
+                Markers correspond to filtered items
               </p>
             </div>
 
             <span className="badge text-bg-primary">
               {filteredPoints.filter((point) => getCoordinates(point)).length}{" "}
-              на карте
+              on the map
             </span>
           </div>
 
@@ -389,14 +374,14 @@ export default function PickupPointsList() {
                 return (
                   <Marker key={point.id} position={position}>
                     <Popup>
-                      <strong>{point.name || "Пункт выдачи"}</strong>
+                      <strong>{point.name || "Pick-up point"}</strong>
                       <br />
-                      📍 {point.address || "Адрес не указан"}
-                      <br />☎ {point.phone || "Телефон не указан"}
+                      📍 {point.address || "Address not specified"}
+                      <br />☎ {point.phone || "Phone number not specified"}
                       <br />
-                      🕒 {point.schedule || "График не указан"}
+                      🕒 {point.schedule || "No schedule specified"}
                       <br />
-                      Статус: {point.status || "Открыт"}
+                      Status: {point.status || "Open"}
                     </Popup>
                   </Marker>
                 );
@@ -406,8 +391,8 @@ export default function PickupPointsList() {
 
           {filteredPoints.some((point) => !getCoordinates(point)) && (
             <div className="alert alert-warning mt-3 mb-0 small">
-              Некоторые пункты не отображаются на карте, потому что у них
-              отсутствуют корректные координаты lat и long.
+              Some points are not displayed on the map because they do not have
+              valid lat and long coordinates.
             </div>
           )}
         </div>
@@ -415,39 +400,37 @@ export default function PickupPointsList() {
 
       {/* Список карточек */}
       <div className="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
-        <h5 className="fw-bold mb-0">Список пунктов</h5>
+        <h5 className="fw-bold mb-0 ps-3">List of items</h5>
 
-        <span className="text-muted small">
-          Найдено: {filteredPoints.length}
-        </span>
+        <span className="text-muted small">Found: {filteredPoints.length}</span>
       </div>
 
       {loading ? (
         <div className="card border-0 shadow-sm">
           <div className="card-body text-center py-5">
             <div className="spinner-border text-primary mb-3" role="status" />
-            <p className="text-muted mb-0">Загружаем пункты выдачи...</p>
+            <p className="text-muted mb-0">Loading pickup points...</p>
           </div>
         </div>
       ) : filteredPoints.length === 0 ? (
         <div className="card border-0 shadow-sm">
           <div className="card-body text-center py-5">
             <div style={{ fontSize: 42 }}>📭</div>
-            <h5 className="mt-3">Пункты выдачи не найдены</h5>
+            <h5 className="mt-3">No pickup points found</h5>
             <p className="text-muted mb-3">
               {points.length === 0
-                ? "В базе пока нет пунктов выдачи."
-                : "Измени поисковый запрос или фильтр."}
+                ? "There are no pick-up points in the database yet."
+                : "Change your search query or filter."}
             </p>
 
             <button
               className="btn btn-outline-primary"
               onClick={() => {
                 setSearch("");
-                setStatusFilter("Все");
+                setStatusFilter("All");
               }}
             >
-              Сбросить фильтры
+              Reset filters
             </button>
           </div>
         </div>
@@ -463,28 +446,28 @@ export default function PickupPointsList() {
                         ID: {point.id}
                       </div>
                       <h5 className="fw-bold mb-0">
-                        {point.name || "Без названия"}
+                        {point.name || "Untitled"}
                       </h5>
                     </div>
 
                     <span
                       className={`badge text-bg-${getStatusClass(
-                        point.status || "Открыт"
+                        point.status || "Open"
                       )}`}
                     >
-                      {point.status || "Открыт"}
+                      {point.status || "Open"}
                     </span>
                   </div>
 
                   <hr />
 
                   <div className="mb-3">
-                    <div className="text-muted small mb-1">📍 Адрес</div>
-                    <div>{point.address || "Не указан"}</div>
+                    <div className="text-muted small mb-1">📍 Address</div>
+                    <div>{point.address || "Not specified"}</div>
                   </div>
 
                   <div className="mb-3">
-                    <div className="text-muted small mb-1">☎ Телефон</div>
+                    <div className="text-muted small mb-1">☎ Telephone</div>
                     <div>
                       {point.phone ? (
                         <a
@@ -494,16 +477,16 @@ export default function PickupPointsList() {
                           {point.phone}
                         </a>
                       ) : (
-                        "Не указан"
+                        "Not specified"
                       )}
                     </div>
                   </div>
 
                   <div className="mb-3">
                     <div className="text-muted small mb-1">
-                      🕒 График работы
+                      🕒 Working hours
                     </div>
-                    <div>{point.schedule || "Не указан"}</div>
+                    <div>{point.schedule || "Not specified"}</div>
                   </div>
 
                   {getCoordinates(point) && (
@@ -520,7 +503,7 @@ export default function PickupPointsList() {
                     onClick={() => selectPoint(point)}
                   >
                     <span className="me-1">📍</span>
-                    Показать на карте
+                    Show on map
                   </button>
                 </div>
               </div>
@@ -530,8 +513,9 @@ export default function PickupPointsList() {
       )}
 
       <div className="text-center text-muted small mt-4">
-        Всего в базе: {points.length} пунктов выдачи
+        Total in the database: {points.length} pick-up points
       </div>
+      <Footer/>
     </div>
   );
 }
