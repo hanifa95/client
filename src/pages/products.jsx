@@ -47,15 +47,20 @@ function Products() {
       const response = await axios.get(
         "https://6a2fc982a7f8866418d5125a.mockapi.io/products"
       );
+
       if (response.status === 200) {
-        setProducts(response.data);
-      } else {
-        console.error("Failed to fetch products");
+        setProducts(
+          response.data.map((product) => ({
+            ...product,
+            view: product.view == null ? 0 : Number(product.view),
+          }))
+        );
       }
     } catch (error) {
       console.error("Error fetching products:", error);
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
   useEffect(() => {
@@ -120,12 +125,11 @@ function Products() {
     }
   };
 
-
   const handleReturn = async (product) => {
     const reason = prompt(`Why do you want to return ${product.title}?`);
-  
+
     if (!reason || !reason.trim()) return;
-  
+
     try {
       const response = await axios.put(
         `https://6a2fc982a7f8866418d5125a.mockapi.io/products/${product.id}`,
@@ -138,7 +142,7 @@ function Products() {
           returnDate: new Date().toISOString(),
         }
       );
-  
+
       if (response.status === 200) {
         alert("Return request submitted successfully!");
       }
@@ -147,7 +151,6 @@ function Products() {
       alert("Failed to submit return request!");
     }
   };
-  
 
   const filteredProducts = products.filter((product) => {
     const matchesSearch = product.description
@@ -165,6 +168,34 @@ function Products() {
 
     return matchesSearch && matchesCategory && matchesMin && matchesMax;
   });
+
+  const handleView = async (product) => {
+    try {
+      const currentView = Number(product.view) || 0;
+
+      const updatedProduct = {
+        ...product,
+        view: currentView === 0 && !product.view ? 0 : currentView + 1,
+      };
+
+      const response = await axios.put(
+        `https://6a2fc982a7f8866418d5125a.mockapi.io/products/${product.id}`,
+        updatedProduct
+      );
+
+      if (response.status === 200) {
+        setProducts((prevProducts) =>
+          prevProducts.map((item) =>
+            item.id === product.id ? response.data : item
+          )
+        );
+
+        navigate(`/productDetails/${product.id}`);
+      }
+    } catch (error) {
+      console.error("Error updating views:", error);
+    }
+  };
 
   return (
     <div className="container-fluid">
@@ -314,6 +345,11 @@ function Products() {
                     USD: {(Number(product.price) / USD_TO_KGS).toFixed(2)} $
                   </p>
 
+                  <p className="text-secondary">
+                    <i className="bi bi-eye "></i>
+                    Views: {product.view ?? 0}
+                  </p>
+
                   <div>
                     <div className="row ">
                       <div className="col-6 ">
@@ -327,10 +363,8 @@ function Products() {
                       </div>
                       <div className="col-6">
                         <button
-                          className="btn btn-primary rounded-4  "
-                          onClick={() =>
-                            navigate(`/productDetails/${product.id}`)
-                          }
+                          className="btn btn-primary rounded-4"
+                          onClick={() => handleView(product)}
                         >
                           <i className="bi bi-eye me-2"></i>
                           More details
