@@ -17,6 +17,7 @@ import PickupPointsList from "./pages/pickupPointsLists";
 import Header from "./components/header";
 import ProductDetails from "./pages/productDetails";
 import PickupOrder from "./pages/pickupOrders";
+import PopularProducts from "./pages/popularProducts";
 
 
 function App() {
@@ -47,6 +48,7 @@ function App() {
           <Route path="/Header" element={<Header />} />
           <Route path="/productDetails/:id" element={<ProductDetails/>} />
           <Route path="/pickupOrders" element={<PickupOrder/>} />
+          <Route path="/popularProducts" element={<PopularProducts/>} />
     
         
         

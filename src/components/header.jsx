@@ -79,7 +79,13 @@ const Header = () => {
 
               <li className="nav-item">
                 <a className="nav-link px-3" href="/pickupPointsList">
-                  Pickup Points
+                  Pickup
+                </a>
+              </li>
+
+              <li className="nav-item">
+                <a className="nav-link px-3" href="/popularProducts">
+                  Popular
                 </a>
               </li>
 
