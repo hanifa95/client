@@ -125,32 +125,32 @@ function Products() {
     }
   };
 
-  const handleReturn = async (product) => {
-    const reason = prompt(`Why do you want to return ${product.title}?`);
+  // const handleReturn = async (product) => {
+  //   const reason = prompt(`Why do you want to return ${product.title}?`);
 
-    if (!reason || !reason.trim()) return;
+  //   if (!reason || !reason.trim()) return;
 
-    try {
-      const response = await axios.put(
-        `https://6a2fc982a7f8866418d5125a.mockapi.io/products/${product.id}`,
-        {
-          return: true,
-          status: "pending",
-          returnReason: reason.trim(),
-          customerName: user?.name || "Guest",
-          customerPhone: user?.phone || "",
-          returnDate: new Date().toISOString(),
-        }
-      );
+  //   try {
+  //     const response = await axios.put(
+  //       `https://6a2fc982a7f8866418d5125a.mockapi.io/products/${product.id}`,
+  //       {
+  //         return: true,
+  //         status: "pending",
+  //         returnReason: reason.trim(),
+  //         customerName: user?.name || "Guest",
+  //         customerPhone: user?.phone || "",
+  //         returnDate: new Date().toISOString(),
+  //       }
+  //     );
 
-      if (response.status === 200) {
-        alert("Return request submitted successfully!");
-      }
-    } catch (error) {
-      console.error("Return error:", error);
-      alert("Failed to submit return request!");
-    }
-  };
+  //     if (response.status === 200) {
+  //       alert("Return request submitted successfully!");
+  //     }
+  //   } catch (error) {
+  //     console.error("Return error:", error);
+  //     alert("Failed to submit return request!");
+  //   }
+  // };
 
   const filteredProducts = products.filter((product) => {
     const matchesSearch = product.description
@@ -389,13 +389,13 @@ function Products() {
                       : "Add to Favorites"}
                   </button>
 
-                  <button
+                  {/* <button
                     className="btn btn-outline-warning w-100 rounded-pill mt-3"
                     onClick={() => handleReturn(product)}
                   >
                     <i className="bi bi-arrow-return-left me-2"></i>
                     Return Product
-                  </button>
+                  </button> */}
                 </div>
 
                 {/*  */}
