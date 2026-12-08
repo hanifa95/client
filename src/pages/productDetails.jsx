@@ -11,6 +11,17 @@ const ProductDetails = () => {
   const [product, setProduct] = useState(null);
   const [similarProducts, setSimilarProducts] = useState([]);
   const [loading, setLoading] = useState(true);
+  const [rating, setRating] = useState(0);
+
+  useEffect(() => {
+    const savedRating = localStorage.getItem(`rating-${id}`);
+    setRating(savedRating ? Number(savedRating) : 0);
+  }, [id]);
+  
+  const handleRating = (value) => {
+    setRating(value);
+    localStorage.setItem(`rating-${id}`, value);
+  };
 
   useEffect(() => {
     const fetchProduct = async () => {
@@ -91,6 +102,41 @@ const ProductDetails = () => {
               <h5 className="fw-bold mb-3">Product Information</h5>
 
               <p className="text-secondary lh-lg">{product.description}</p>
+
+{/* Product Rating */}
+<div className="mt-4 mb-4">
+  <h5 className="fw-bold mb-3">Rate this product</h5>
+
+  <div className="d-flex align-items-center gap-2">
+    {[1, 2, 3, 4, 5].map((star) => (
+      <i
+        key={star}
+        className={`bi ${
+          star <= rating ? "bi-star-fill" : "bi-star"
+        }`}
+        onClick={() => handleRating(star)}
+        onMouseEnter={(e) => {
+          e.currentTarget.style.transform = "scale(1.2)";
+        }}
+        onMouseLeave={(e) => {
+          e.currentTarget.style.transform = "scale(1)";
+        }}
+        style={{
+          fontSize: "32px",
+          color: star <= rating ? "#FFC107" : "#BDBDBD",
+          cursor: "pointer",
+          transition: "0.2s",
+        }}
+      ></i>
+    ))}
+  </div>
+
+  <p className="text-muted mt-2">
+    {rating === 0
+      ? "Please rate this product"
+      : `Your rating: ${rating} / 5 ⭐`}
+  </p>
+</div>
 
               <div className="bg-light rounded-3 p-3 mb-4">
                 <div className="d-flex justify-content-between">
