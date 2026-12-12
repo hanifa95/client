@@ -17,10 +17,53 @@ const ProductDetails = () => {
     const savedRating = localStorage.getItem(`rating-${id}`);
     setRating(savedRating ? Number(savedRating) : 0);
   }, [id]);
+
+  const handleRating = async (value) => {
+    try {
+      const oldRating = Number(product.rating) || 0;
+      const oldCount = Number(product.ratingCount) || 0;
   
-  const handleRating = (value) => {
-    setRating(value);
-    localStorage.setItem(`rating-${id}`, value);
+      // Проверяем предыдущую оценку пользователя
+      const savedRating = Number(
+        localStorage.getItem(`rating-${id}`)
+      ) || 0;
+  
+      let newCount;
+      let newAverage;
+  
+      if (savedRating > 0) {
+        // Заменяем старую оценку новой
+        newCount = oldCount;
+  
+        newAverage =
+          ((oldRating * oldCount) - savedRating + value) /
+          oldCount;
+      } else {
+        // Добавляем новую оценку
+        newCount = oldCount + 1;
+  
+        newAverage =
+          (oldRating * oldCount + value) / newCount;
+      }
+  
+      const response = await axios.put(
+        `https://6a2fc982a7f8866418d5125a.mockapi.io/products/${id}`,
+        {
+          ...product,
+          rating: Number(newAverage.toFixed(1)),
+          ratingCount: newCount,
+        }
+      );
+  
+      if (response.status === 200) {
+        setProduct(response.data);
+        setRating(value);
+  
+        localStorage.setItem(`rating-${id}`, value);
+      }
+    } catch (error) {
+      console.error("Rating error:", error);
+    }
   };
 
   useEffect(() => {
@@ -103,40 +146,40 @@ const ProductDetails = () => {
 
               <p className="text-secondary lh-lg">{product.description}</p>
 
-{/* Product Rating */}
-<div className="mt-4 mb-4">
-  <h5 className="fw-bold mb-3">Rate this product</h5>
+              {/* Product Rating */}
+              <div className="mt-4 mb-4">
+                <h5 className="fw-bold mb-3">Rate this product</h5>
 
-  <div className="d-flex align-items-center gap-2">
-    {[1, 2, 3, 4, 5].map((star) => (
-      <i
-        key={star}
-        className={`bi ${
-          star <= rating ? "bi-star-fill" : "bi-star"
-        }`}
-        onClick={() => handleRating(star)}
-        onMouseEnter={(e) => {
-          e.currentTarget.style.transform = "scale(1.2)";
-        }}
-        onMouseLeave={(e) => {
-          e.currentTarget.style.transform = "scale(1)";
-        }}
-        style={{
-          fontSize: "32px",
-          color: star <= rating ? "#FFC107" : "#BDBDBD",
-          cursor: "pointer",
-          transition: "0.2s",
-        }}
-      ></i>
-    ))}
-  </div>
+                <div className="d-flex align-items-center gap-2">
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <i
+                      key={star}
+                      className={`bi ${
+                        star <= rating ? "bi-star-fill" : "bi-star"
+                      }`}
+                      onClick={() => handleRating(star)}
+                      onMouseEnter={(e) => {
+                        e.currentTarget.style.transform = "scale(1.2)";
+                      }}
+                      onMouseLeave={(e) => {
+                        e.currentTarget.style.transform = "scale(1)";
+                      }}
+                      style={{
+                        fontSize: "32px",
+                        color: star <= rating ? "#FFC107" : "#BDBDBD",
+                        cursor: "pointer",
+                        transition: "0.2s",
+                      }}
+                    ></i>
+                  ))}
+                </div>
 
-  <p className="text-muted mt-2">
-    {rating === 0
-      ? "Please rate this product"
-      : `Your rating: ${rating} / 5 ⭐`}
-  </p>
-</div>
+                <p className="text-muted mt-2">
+                  {rating === 0
+                    ? "Please rate this product"
+                    : `Your rating: ${rating} / 5 ⭐`}
+                </p>
+              </div>
 
               <div className="bg-light rounded-3 p-3 mb-4">
                 <div className="d-flex justify-content-between">
