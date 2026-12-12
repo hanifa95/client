@@ -1,9 +1,7 @@
-
 import React, { useState } from "react";
 import { signOut } from "firebase/auth";
 import { auth } from "../firebase/firebase-config";
 import { useNavigate, Link } from "react-router-dom";
-import "./Header.css";
 
 const Header = () => {
   const storedUser = localStorage.getItem("user");
@@ -19,14 +17,14 @@ const Header = () => {
     console.error("Ошибка при чтении пользователя:", error);
   }
 
+  // Close menu
   const closeMenu = () => {
     setMenuOpen(false);
   };
 
+  // Logout
   const logout = async () => {
     try {
-      console.log("Current user:", auth.currentUser);
-
       await signOut(auth);
 
       localStorage.removeItem("uid");
@@ -37,30 +35,39 @@ const Header = () => {
 
       console.log("Выход выполнен успешно");
     } catch (error) {
-      console.error("Ошибка выхода:", error.code, error.message);
+      console.error(
+        "Ошибка выхода:",
+        error.code,
+        error.message
+      );
     }
   };
 
   return (
-    <nav className="navbar navbar-expand-lg navbar-dark bg-primary shadow rounded-4 mt-2 custom-header">
+    <nav className="navbar navbar-expand-lg navbar-dark bg-primary shadow rounded-4 mt-2">
 
-      <div className="container-fluid px-4">
+      <div className="container-fluid px-3 px-lg-4">
 
         {/* Logo */}
-        <h2 className="navbar-brand fw-bold fs-4 ps-lg-3 mb-0">
+        <Link
+          to="/products"
+          className="navbar-brand fw-bold fs-4 mb-0"
+          onClick={closeMenu}
+        >
+          <i className="bi bi-shop me-2"></i>
           Products
-        </h2>
+        </Link>
 
         {/* Mobile menu button */}
         <button
-          className="navbar-toggler"
+          className="navbar-toggler shadow-none"
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
           aria-label="Toggle navigation"
           aria-expanded={menuOpen}
         >
           {menuOpen ? (
-            <i className="fa-solid fa-xmark fs-3 text-white"></i>
+            <i className="bi bi-x-lg fs-3 text-white"></i>
           ) : (
             <span className="navbar-toggler-icon"></span>
           )}
@@ -74,64 +81,70 @@ const Header = () => {
         >
 
           {/* Navigation links */}
-          <ul className="navbar-nav mx-auto gap-lg-2 header-links">
+          <ul className="navbar-nav mx-auto my-3 my-lg-0 gap-lg-1">
 
             <li className="nav-item">
               <Link
-                className="nav-link px-3"
+                className="nav-link px-3 rounded-3"
                 to="/products"
                 onClick={closeMenu}
               >
+                <i className="bi bi-grid me-2"></i>
                 Products
               </Link>
             </li>
 
             <li className="nav-item">
               <Link
-                className="nav-link px-3"
+                className="nav-link px-3 rounded-3"
                 to="/orders"
                 onClick={closeMenu}
               >
+                <i className="bi bi-receipt me-2"></i>
                 Orders
               </Link>
             </li>
 
             <li className="nav-item">
               <Link
-                className="nav-link px-3"
+                className="nav-link px-3 rounded-3"
                 to="/pickupOrders"
                 onClick={closeMenu}
               >
+                <i className="bi bi-bag-check me-2"></i>
                 PickupOrders
               </Link>
             </li>
 
             <li className="nav-item">
               <Link
-                className="nav-link px-3"
+                className="nav-link px-3 rounded-3"
                 to="/inventory"
                 onClick={closeMenu}
               >
+                <i className="bi bi-box-seam me-2"></i>
                 Inventory
               </Link>
             </li>
 
             <li className="nav-item">
               <Link
-                className="nav-link px-3"
+                className="nav-link px-3 rounded-3"
                 to="/pickupPointsList"
                 onClick={closeMenu}
               >
+                <i className="bi bi-geo-alt me-2"></i>
                 Pickup
               </Link>
             </li>
 
             <li className="nav-item">
               <Link
-                className="nav-link px-3"
+                className="nav-link px-3 rounded-3"
                 to="/popularProducts"
                 onClick={closeMenu}
               >
+                <i className="bi bi-fire me-2"></i>
                 Popular
               </Link>
             </li>
@@ -139,57 +152,73 @@ const Header = () => {
           </ul>
 
           {/* User actions */}
-          <div className="d-flex align-items-center gap-3 header-actions">
+          <div className="d-flex flex-column flex-lg-row align-items-stretch align-items-lg-center gap-2 gap-lg-3 py-3 py-lg-0 border-top border-light border-opacity-25 border-lg-0">
 
             {/* Favorites */}
             <Link
               to="/favorites"
-              className="btn btn-outline-danger border-0"
+              className="btn btn-outline-light border-0 text-start text-lg-center"
               onClick={closeMenu}
+              title="Favorites"
             >
-              <i className="fa-solid fa-heart fs-5"></i>
+              <i className="bi bi-heart-fill text-danger fs-5 me-2 me-lg-0"></i>
+              <span className="d-lg-none ms-2">
+                Favorites
+              </span>
             </Link>
 
             {/* Cart */}
             <Link
               to="/checkout"
-              className="btn btn-outline-light border-0"
+              className="btn btn-outline-light border-0 text-start text-lg-center"
               onClick={closeMenu}
+              title="Cart"
             >
-              <i className="fa-solid fa-cart-shopping fs-5"></i>
+              <i className="bi bi-cart-fill fs-5 me-2 me-lg-0"></i>
+              <span className="d-lg-none ms-2">
+                Cart
+              </span>
             </Link>
 
-            <div className="vr bg-secondary mx-2 header-divider"></div>
+            {/* Divider */}
+            <div className="vr bg-light opacity-50 d-none d-lg-block"></div>
 
             {/* Profile */}
-            <div className="d-flex align-items-center text-white header-user">
+            <Link
+              to="/profile"
+              className="text-decoration-none text-white d-flex align-items-center gap-2 p-2 rounded-3"
+              onClick={closeMenu}
+            >
 
-              <Link
-                to="/profile"
-                className="rounded-circle bg-primary d-flex justify-content-center align-items-center me-2 header-avatar"
-                onClick={closeMenu}
+              <div className="rounded-circle bg-white bg-opacity-25 d-flex justify-content-center align-items-center flex-shrink-0"
+                style={{
+                  width: "42px",
+                  height: "42px",
+                }}
               >
-                <i className="fa-solid fa-user text-light fs-4"></i>
-              </Link>
+                <i className="bi bi-person-fill fs-4 text-white"></i>
+              </div>
 
-              <div className="header-user-info">
-                <small className="text-light d-block">
+              <div className="d-flex flex-column text-break">
+
+                <small className="text-white-50">
                   Logged in as
                 </small>
 
-                <span className="fw-semibold header-email">
+                <span className="fw-semibold small">
                   {user ? user.email : "No user logged in"}
                 </span>
+
               </div>
 
-            </div>
+            </Link>
 
             {/* Logout */}
             <button
-              className="btn btn-danger fw-bold header-logout"
+              className="btn btn-danger fw-bold rounded-3 px-3 py-2"
               onClick={logout}
             >
-              <i className="fa-solid fa-right-from-bracket me-2"></i>
+              <i className="bi bi-box-arrow-right me-2"></i>
               Logout
             </button>
 
