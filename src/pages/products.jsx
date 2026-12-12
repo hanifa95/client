@@ -353,7 +353,7 @@ function Products() {
                       {product.title}
                     </h5>
 
-                    <p className="text-secondary product-description">
+                    <p className="text-dark product-description">
                       {product.description}
                     </p>
 
