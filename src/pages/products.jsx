@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import axios from "axios";
 import Header from "../components/header";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useLocation } from "react-router-dom";
 import Footer from "../components/footer";
 import "./Products.css";
 
@@ -25,6 +25,7 @@ function Products() {
   const [maxPrice, setMaxPrice] = useState("");
 
   const navigate = useNavigate();
+  const location = useLocation();
 
   // Fetch products
   const fetchProducts = async () => {
@@ -62,9 +63,7 @@ function Products() {
 
   // Add to cart
   const handleAddToCart = (product) => {
-    const existingProduct = cart.find(
-      (item) => item.id === product.id
-    );
+    const existingProduct = cart.find((item) => item.id === product.id);
 
     let updatedCart;
 
@@ -90,9 +89,7 @@ function Products() {
 
   // Favorites
   const handleFavorite = (product) => {
-    const exists = favorites.some(
-      (item) => item.id === product.id
-    );
+    const exists = favorites.some((item) => item.id === product.id);
 
     const updated = exists
       ? favorites.filter((item) => item.id !== product.id)
@@ -160,9 +157,7 @@ function Products() {
 
       if (response.status === 200) {
         setProducts((prev) =>
-          prev.map((item) =>
-            item.id === product.id ? response.data : item
-          )
+          prev.map((item) => (item.id === product.id ? response.data : item))
         );
 
         navigate(`/productDetails/${product.id}`);
@@ -174,51 +169,38 @@ function Products() {
   };
 
   // Filter and sort
-  const maxViews = Math.max(
-    ...products.map((p) => Number(p.view) || 0),
-    1
-  );
+  const maxViews = Math.max(...products.map((p) => Number(p.view) || 0), 1);
 
   const filteredProducts = products
     .filter((product) => {
       const matchesSearch =
-        (product.title || "")
-          .toLowerCase()
-          .includes(search.toLowerCase()) ||
+        (product.title || "").toLowerCase().includes(search.toLowerCase()) ||
         (product.description || "")
           .toLowerCase()
           .includes(search.toLowerCase());
 
       const matchesCategory =
-        selectedCategory === "All" ||
-        product.category === selectedCategory;
+        selectedCategory === "All" || product.category === selectedCategory;
 
       const matchesMin =
-        minPrice === "" ||
-        Number(product.price) >= Number(minPrice);
+        minPrice === "" || Number(product.price) >= Number(minPrice);
 
       const matchesMax =
-        maxPrice === "" ||
-        Number(product.price) <= Number(maxPrice);
+        maxPrice === "" || Number(product.price) <= Number(maxPrice);
 
-      return (
-        matchesSearch &&
-        matchesCategory &&
-        matchesMin &&
-        matchesMax
-      );
+      return matchesSearch && matchesCategory && matchesMin && matchesMax;
     })
     .map((product) => {
       const views = Number(product.view) || 0;
       const rating = Number(product.rating) || 0;
 
-      const score =
-        (views / maxViews) * 40 +
-        (rating / 5) * 60;
+      // Views: 40%, Rating: 60%
+      const viewsScore = (views / maxViews) * 40;
+      const ratingScore = (rating / 5) * 60;
 
       return {
         ...product,
-        score,
+        score: viewsScore + ratingScore,
       };
     })
     .sort((a, b) => b.score - a.score);
@@ -226,14 +208,26 @@ function Products() {
   return (
     <div className="container-fluid products-page">
       <Header />
+      <div className="back-button-container">
+        <button
+          className="btn btn-outline-primary rounded-pill mt-4 ms-2"
+          onClick={() => {
+            if (window.history.length > 1) {
+              navigate(-1);
+            } else {
+              navigate("/");
+            }
+          }}
+        >
+          <i className="bi bi-arrow-left me-2"></i>
+          Назад
+        </button>
+      </div>
 
       {/* Loading */}
       {loading && (
         <div className="text-center my-5">
-          <div
-            className="spinner-border"
-            style={{ color: "#174477" }}
-          ></div>
+          <div className="spinner-border" style={{ color: "#174477" }}></div>
           <p className="mt-2">Loading products...</p>
         </div>
       )}
@@ -241,14 +235,12 @@ function Products() {
       {/* Search and Filters */}
       <div className="card border-0 shadow-sm rounded-4 mb-4 mt-4 filter-card">
         <div className="card-body p-4">
-
           <h4 className="fw-bold mb-3 filter-title">
             <i className="bi bi-search me-2"></i>
             Find Products
           </h4>
 
           <div className="row g-3">
-
             <div className="col-12 col-md-4">
               <input
                 type="text"
@@ -283,9 +275,7 @@ function Products() {
               <select
                 className="form-select rounded-3 py-2"
                 value={selectedCategory}
-                onChange={(e) =>
-                  setSelectedCategory(e.target.value)
-                }
+                onChange={(e) => setSelectedCategory(e.target.value)}
               >
                 {categories.map((category) => (
                   <option key={category} value={category}>
@@ -294,14 +284,12 @@ function Products() {
                 ))}
               </select>
             </div>
-
           </div>
         </div>
       </div>
 
       {/* Products Header */}
       <div className="d-flex justify-content-between align-items-center mb-4 products-heading">
-
         <h3 className="fw-bold mb-0 products-title">
           <i className="bi bi-grid-fill me-2"></i>
           Our Products
@@ -310,13 +298,11 @@ function Products() {
         <span className="badge rounded-pill px-3 py-2 text-white product-count">
           {filteredProducts.length} Products
         </span>
-
       </div>
 
       {/* Product List */}
       {!loading && (
         <div className="row g-4 product-list">
-
           {filteredProducts.length === 0 ? (
             <div className="col-12 text-center py-5">
               <i className="bi bi-box-seam empty-icon"></i>
@@ -327,11 +313,8 @@ function Products() {
             </div>
           ) : (
             filteredProducts.map((product) => (
-
               <div className="col-12 col-sm-6 col-lg-4" key={product.id}>
-
                 <div className="card border-0 shadow-sm product-card h-100">
-
                   {/* Image */}
                   <div className="product-image-box">
                     <img
@@ -343,14 +326,11 @@ function Products() {
 
                   {/* Body */}
                   <div className="card-body d-flex flex-column p-4">
-
                     <span className="badge rounded-pill product-category align-self-start mb-3">
                       {product.category}
                     </span>
 
-                    <h5 className="fw-bold product-name">
-                      {product.title}
-                    </h5>
+                    <h5 className="fw-bold product-name">{product.title}</h5>
 
                     <p className="text-dark product-description">
                       {product.description}
@@ -362,57 +342,51 @@ function Products() {
                     </p>
 
                     <div className="mt-auto">
-
                       {/* Price */}
                       <h6 className="fw-bold text-secondary">
-                        Price:{" "}
-                        {Number(product.price).toLocaleString("ru-RU")} som
+                        Price: {Number(product.price).toLocaleString("ru-RU")}{" "}
+                        som
                       </h6>
 
                       <p className="text-secondary small">
-                        USD:{" "}
-                        {(Number(product.price) / USD_TO_KGS).toFixed(2)} $
+                        USD: {(Number(product.price) / USD_TO_KGS).toFixed(2)} $
                       </p>
 
-                      {/* Rating */}
-                      <div className="product-rating mb-3">
+                    {/* Rating */}
+<div className="product-rating mb-3">
 
-                        <div className="d-flex align-items-center gap-1">
+<div className="d-flex align-items-center gap-1 flex-wrap">
 
-                          {[1, 2, 3, 4, 5].map((star) => (
-                            <i
-                              key={star}
-                              onClick={() =>
-                                handleRating(product, star)
-                              }
-                              className={`bi ${
-                                star <= Math.round(
-                                  Number(product.rating) || 0
-                                )
-                                  ? "bi-star-fill"
-                                  : "bi-star"
-                              }`}
-                              style={{
-                                color: "#FFC107",
-                                fontSize: "22px",
-                                cursor: "pointer",
-                              }}
-                            ></i>
-                          ))}
+  {[1, 2, 3, 4, 5].map((star) => (
+    <i
+      key={star}
+      onClick={() => handleRating(product, star)}
+      className={`bi ${
+        star <= Math.round(Number(product.rating) || 0)
+          ? "bi-star-fill"
+          : "bi-star"
+      }`}
+      style={{
+        color: "#FFC107",
+        fontSize: "22px",
+        cursor: "pointer",
+      }}
+    ></i>
+  ))}
 
-                          <span className="ms-2 fw-bold">
-                            {Number(product.rating) > 0
-                              ? Number(product.rating).toFixed(1)
-                              : "Нет оценок"}
-                          </span>
+  <span className="ms-2 fw-bold">
+    {Number(product.rating) > 0
+      ? Number(product.rating).toFixed(1)
+      : "Нет оценок"}
+  </span>
 
-                        </div>
+  <span className="text-secondary small">
+    ({product.ratingCount || 0} оценок)
+  </span>
 
-                        <small className="text-secondary">
-                          ({product.ratingCount || 0} reviews)
-                        </small>
+</div>
 
-                      </div>
+</div>
 
                       {/* Views */}
                       <p className="text-secondary mb-3">
@@ -422,7 +396,6 @@ function Products() {
 
                       {/* Buttons */}
                       <div className="product-buttons">
-
                         <button
                           className="btn btn-primary rounded-4"
                           onClick={() => handleAddToCart(product)}
@@ -438,15 +411,12 @@ function Products() {
                           <i className="bi bi-eye me-2"></i>
                           More details
                         </button>
-
                       </div>
 
                       {/* Favorites */}
                       <button
                         className={`btn w-100 rounded-pill mt-3 ${
-                          favorites.some(
-                            (item) => item.id === product.id
-                          )
+                          favorites.some((item) => item.id === product.id)
                             ? "btn-danger"
                             : "btn-outline-danger"
                         }`}
@@ -454,21 +424,16 @@ function Products() {
                       >
                         <i className="bi bi-heart-fill me-2"></i>
 
-                        {favorites.some(
-                          (item) => item.id === product.id
-                        )
+                        {favorites.some((item) => item.id === product.id)
                           ? "Remove from Favorites"
                           : "Add to Favorites"}
                       </button>
-
                     </div>
                   </div>
                 </div>
               </div>
-
             ))
           )}
-
         </div>
       )}
 
